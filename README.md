@@ -1,13 +1,13 @@
-# Cancún Houses Dashboard
+# Bienvenido a casa, bienvenido a Cancún — Panel de administración
 
-Panel administrativo estático con inicio de sesión contra la API, resumen, listado de reservaciones, cambio de estado y propiedades activas.
+Panel administrativo de la plataforma **Bienvenido a casa, bienvenido a Cancún**, con acceso mediante API, resumen de reservaciones, cambio de estados y gestión de propiedades.
 
 ## Configuración
-Antes de publicar, define `window.CANCUN_HOUSES_API` antes de cargar `app.js`, o reemplaza el origen de ejemplo en ese archivo por la URL HTTPS final de la API. El panel no contiene credenciales ni datos de huéspedes ficticios.
+Define `window.CANCUN_HOUSES_API` antes de cargar `app.js`, o configura el origen HTTPS definitivo de la API. El panel no debe contener credenciales ni secretos.
 
 ## Seguridad y despliegue
-- Requiere API desplegada y una cuenta owner creada mediante el script seguro del backend.
+- Requiere API desplegada y cuenta owner creada mediante el script del backend.
 - HTTPS obligatorio.
-- El token se conserva en localStorage en esta primera versión; para endurecimiento de producción se recomienda migrar a cookies HttpOnly/SameSite.
-- Los permisos y validaciones se aplican en la API, no en la interfaz.
-- Los secretos pertenecen únicamente al entorno del servidor; nunca deben añadirse al frontend ni al repositorio.
+- La versión actual conserva token en almacenamiento local; para producción se recomienda migrar a cookies HttpOnly/SameSite.
+- Los permisos y validaciones se aplican en la API.
+- Los secretos solo viven en el entorno del servidor.
