@@ -2,39 +2,54 @@ name: Deploy dashboard to Hostinger
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: hostinger-dashboard-production
+  group: hostinger-cancun-houses-dashboard
   cancel-in-progress: true
 
 jobs:
   deploy:
-    name: Publish static dashboard
+    name: Validate and publish dashboard
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate static app structure
+      - name: Validate dashboard pages and assets
         run: |
-          test -f index.html
-          test -f styles.css
-          test -f app.js
-          test -f config.js
+          set -eu
+          for file in index.html reservaciones.html calendario.html propiedades.html huespedes.html pagos.html contenido.html configuracion.html styles.css app.js config.js favicon.svg; do
+            test -s "$file" || { echo "Missing required file: $file"; exit 1; }
+          done
 
-      - name: Deploy to Hostinger via FTP
+      - name: Check Hostinger deployment secrets
+        id: ftp
+        env:
+          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.HOSTINGER_DASHBOARD_FTP_SERVER_DIR }}
+        run: |
+          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ] && [ -n "$FTP_DIR" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Deployment skipped: configure the four dashboard-specific Hostinger secrets."
+          fi
+
+      - name: Deploy dashboard to its own directory
+        if: steps.ftp.outputs.enabled == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER }}
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          server-dir: ${{ secrets.HOSTINGER_FTP_SERVER_DIR }}
+          server-dir: ${{ secrets.HOSTINGER_DASHBOARD_FTP_SERVER_DIR }}
           local-dir: ./
           exclude: |
             **/.git*
