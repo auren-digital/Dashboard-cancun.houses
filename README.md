@@ -1,26 +1,45 @@
 # Bienvenido a casa, bienvenido a Cancún — Dashboard
 
-Panel administrativo estático. La conexión con la API se configura por separado mediante
-`window.CANCUN_HOUSES_API` o el valor de respaldo definido en `app.js`.
+Panel administrativo estático de páginas independientes para gestionar exclusivamente Hornos y Lima.
+
+## Módulos
+- `index.html`: inicio y resumen operativo.
+- `reservaciones.html`: búsqueda, filtros y actualización de estado.
+- `calendario.html`: estancias por rango de fechas y propiedad.
+- `propiedades.html`: edición de nombre, descripción, capacidad, habitaciones, baños, tarifa base e imagen.
+- `huespedes.html`: directorio agrupado por correo.
+- `pagos.html`: consulta de pagos registrados y captura manual de efectivo/transferencia/otros.
+- `contenido.html`: índice editorial del sitio público. La edición CMS aún no está habilitada.
+- `configuracion.html`: conexión API, sesión y notas de seguridad.
+
+## Conexión API
+Edita `config.js` y define la URL base que termina en `/api/v1`:
+```js
+window.CANCUN_HOUSES_API = 'https://TU-API-PUBLICA/api/v1';
+```
+No coloques aquí JWT, contraseñas, credenciales de MySQL ni secretos. El inicio de sesión usa `POST /admin/auth/login`; la sesión se conserva en almacenamiento local del navegador y las peticiones administrativas usan Bearer token.
+
+## Endpoints administrativos consumidos
+- `GET /admin/me`
+- `GET /admin/bookings`
+- `PATCH /admin/bookings/:id/status`
+- `GET /admin/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD&propertyId=UUID`
+- `GET /admin/guests`
+- `GET /admin/payments`
+- `POST /admin/payments/manual`
+- `PATCH /admin/properties/:id`
+- `GET /properties`
+
+Los endpoints de calendario, huéspedes y pagos se añadieron a la API. Los pagos manuales registran un pago ya recibido; no cobran ni sustituyen una pasarela. El contenido editorial requiere un módulo CMS/API independiente.
 
 ## Despliegue automático en Hostinger
-
-El workflow `.github/workflows/deploy-hostinger.yml` publica el contenido del repositorio
-en cada push a `main` y también permite ejecución manual desde GitHub Actions.
-
-Antes de que el primer despliegue pueda ejecutarse, configura estos **GitHub Actions
-Repository Secrets** en Settings → Secrets and variables → Actions → New repository secret:
+El workflow `.github/workflows/deploy-hostinger.yml` valida los ocho documentos HTML y los recursos comunes en cada push a `main`. Para habilitar la publicación configura estos Repository Secrets en Settings → Secrets and variables → Actions:
 
 | Secret | Valor |
 |---|---|
-| `HOSTINGER_FTP_SERVER` | Host FTP de Hostinger, sin `ftp://` |
-| `HOSTINGER_FTP_USERNAME` | Usuario FTP creado en Hostinger |
-| `HOSTINGER_FTP_PASSWORD` | Contraseña de ese usuario FTP |
-| `HOSTINGER_FTP_SERVER_DIR` | Directorio remoto de publicación, con barra final |
+| `HOSTINGER_FTP_SERVER` | Host FTP de Hostinger, sin protocolo |
+| `HOSTINGER_FTP_USERNAME` | Usuario FTP |
+| `HOSTINGER_FTP_PASSWORD` | Contraseña FTP |
+| `HOSTINGER_DASHBOARD_FTP_SERVER_DIR` | Directorio remoto exclusivo del dashboard, con barra final |
 
-Ejemplo de formato de directorio: `/public_html/`. Usa la ruta real asignada al dominio
-del dashboard; no publiques sobre el directorio de otro sitio.
-
-El workflow valida que existan `index.html`, `styles.css` y `app.js` antes de publicar.
-No contiene credenciales ni valores de producción. El despliegue requiere que los cuatro
-secrets estén configurados y que el usuario FTP tenga permisos de escritura en el directorio.
+Usa una carpeta independiente de la web pública y de la API. Si falta un secreto, la validación termina correctamente y el paso de publicación se omite; no se intenta subir archivos a una ruta desconocida.
