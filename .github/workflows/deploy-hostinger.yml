@@ -26,6 +26,7 @@ jobs:
           test -f index.html
           test -f styles.css
           test -f app.js
+          test -f config.js
 
       - name: Deploy to Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
