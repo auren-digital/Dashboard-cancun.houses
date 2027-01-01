@@ -1,3 +1,3 @@
-// Configura aquí la URL pública de la API cuando esté desplegada.
-// Ejemplo: window.CANCUN_HOUSES_API = 'https://api.tudominio.com/api/v1';
-window.CANCUN_HOUSES_API = '';
+// URL base de la API independiente de Bienvenido a casa, bienvenido a Cancún.
+// No coloques secretos ni tokens aquí.
+window.CANCUN_HOUSES_API = 'https://personal-lightcoral-mantis-51.hostingersite.com/api/v1';
