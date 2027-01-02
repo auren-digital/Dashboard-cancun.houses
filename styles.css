@@ -30,3 +30,13 @@
   .data-table{max-width:calc(100vw - 100px)}
   .dashboard-toast{left:78px;right:10px;bottom:12px}
 }
+
+
+/* CMS editor */
+.cms-card{display:grid;gap:10px;margin:12px 0}
+.cms-card label{display:grid;gap:6px;color:var(--muted);font-size:11px}
+.cms-card input:not([type=checkbox]),.cms-card textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit}
+.cms-card textarea{resize:vertical;min-height:100px}
+.cms-card .cms-active{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cms-card .cms-active input{accent-color:var(--teal)}
+@media(max-width:520px){.cms-card{padding:14px}.cms-card .section-heading{align-items:flex-start;flex-direction:row}}
