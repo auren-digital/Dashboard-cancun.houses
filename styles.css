@@ -6,3 +6,27 @@
 @media(max-width:1050px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.property-grid{grid-template-columns:1fr}}
 @media(max-width:800px){aside{width:66px;padding:18px 7px}.brand span,.workspace,.profile span,nav a span{display:none}nav a{justify-content:center;padding:13px 5px;font-size:18px}main{margin-left:66px;padding:0 14px}.config-grid{grid-template-columns:1fr}.content-list article{grid-template-columns:1fr;gap:5px}}
 @media(max-width:520px){.metric-grid{grid-template-columns:1fr 1fr;gap:8px}.metric-card{padding:13px}.metric-card strong{font-size:22px}.form-grid,.admin-form{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.toolbar input{min-width:0;width:100%}.section-heading{align-items:flex-start;flex-direction:column}header{height:78px}}
+
+
+/* Mobile navigation: keep every section reachable on narrow screens. */
+@media(max-width:800px){
+  aside{width:68px;padding:18px 7px;overflow-y:auto}
+  .brand{justify-content:center}
+  .brand>b{min-width:42px;text-align:center}
+  nav{gap:6px;margin-top:26px}
+  nav a,nav a:not(.active){display:flex;justify-content:center;align-items:center;min-height:42px;padding:10px 4px;font-size:18px}
+  nav a span{display:none}
+  nav a.active{background:#00c9a722;color:#fff;outline:1px solid #00c9a755}
+  main{margin-left:68px;min-width:0;padding:0 12px}
+  header{gap:8px}
+  header small{font-size:8px;letter-spacing:1px}
+  h1{font-size:20px}
+  #connection{max-width:105px;text-align:right;font-size:10px}
+}
+@media(max-width:520px){
+  main{padding:0 10px}
+  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric-card{min-width:0}
+  .data-table{max-width:calc(100vw - 100px)}
+  .dashboard-toast{left:78px;right:10px;bottom:12px}
+}
